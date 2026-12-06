@@ -26,9 +26,10 @@
   }
   function fmtTime(min) {
     if (min == null) return '<span class="unknown">車の目安なし（海を渡るため）</span>';
-    if (min < 60) return "約" + Math.max(10, Math.round(min / 10) * 10) + "分";
-    const h = Math.floor(min / 60), m = Math.round((min % 60) / 10) * 10;
-    return "約" + h + "時間" + (m ? (m === 60 ? "" : m + "分") : "");
+    const t = Math.max(10, Math.round(min / 10) * 10); // 10分単位に丸めてから時間と分に分ける
+    if (t < 60) return "約" + t + "分";
+    const h = Math.floor(t / 60), m = t % 60;
+    return "約" + h + "時間" + (m ? m + "分" : "");
   }
 
   // ---- 出発地 ----
