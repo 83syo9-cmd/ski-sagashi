@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>スキー場さがし | 子ども連れで行きやすいスキー場を比べる</title>
+<meta name="description" content="子ども連れの家族向けに、全国のスキー場を出発地からの目安時間・キッズパーク・託児所・料金で絞り込み、一覧で比べられます。料金・施設は各スキー場の公式サイトで確認し、出典と確認日を載せています。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="スキー場さがし">
+<meta property="og:description" content="子ども連れで行きやすいスキー場を、目安時間・子ども向け施設・料金で絞り込んで比べられます。">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:url" content="https://83syo9-cmd.github.io/ski-sagashi/">
+<link rel="canonical" href="https://83syo9-cmd.github.io/ski-sagashi/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%231E3A5F'/%3E%3Cpath d='M5 25 L16 8 L27 25 Z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <h1>スキー場さがし</h1>
+    <p class="lead">子ども連れで行きやすいスキー場を、距離・子ども向け施設・料金で絞り込んで比べられます。</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="origin" aria-label="出発地">
+    <h2>出発地</h2>
+    <div class="origin-row">
+      <button type="button" id="btn-geo">現在地を使う</button>
+      <span class="or">または</span>
+      <select id="sel-origin" aria-label="出発地を選ぶ"></select>
+      <span id="origin-status" class="note"></span>
+    </div>
+    <p class="note">現在地は距離の計算にだけ使い、どこにも送信・保存しません。</p>
+  </section>
+
+  <div class="layout">
+    <aside class="filters" aria-label="絞り込み">
+      <details id="filter-box" open>
+        <summary>絞り込み <span id="filter-count"></span></summary>
+
+        <fieldset>
+          <legend>地域</legend>
+          <select id="f-region"><option value="">すべて</option></select>
+        </fieldset>
+
+        <fieldset>
+          <legend>車での目安時間</legend>
+          <select id="f-time">
+            <option value="">指定なし</option>
+            <option value="60">1時間以内</option>
+            <option value="120">2時間以内</option>
+            <option value="180">3時間以内</option>
+            <option value="300">5時間以内</option>
+          </select>
+        </fieldset>
+
+        <fieldset>
+          <legend>交通手段</legend>
+          <label><input type="checkbox" data-f="freeShuttle"> 駅から無料送迎バスあり</label>
+          <label><input type="checkbox" data-f="nearShinkansen"> 新幹線駅から近い</label>
+        </fieldset>
+
+        <fieldset>
+          <legend>子ども向け</legend>
+          <label><input type="checkbox" data-f="kidsPark"> キッズパーク・雪遊び場</label>
+          <label><input type="checkbox" data-f="daycare"> 託児所</label>
+          <label><input type="checkbox" data-f="kidsSchool"> キッズスクール</label>
+          <label><input type="checkbox" data-f="escalator"> 動く歩道（スノーエスカレーター）</label>
+          <label><input type="checkbox" data-f="nursing"> 授乳室</label>
+        </fieldset>
+
+        <fieldset>
+          <legend>料金</legend>
+          <label class="inline">大人1日券
+            <select id="f-price">
+              <option value="">指定なし</option>
+              <option value="6000">6,000円以下</option>
+              <option value="8000">8,000円以下</option>
+              <option value="10000">10,000円以下</option>
+            </select>
+          </label>
+          <label><input type="checkbox" data-f="preschoolFree"> 未就学児が無料</label>
+        </fieldset>
+
+        <fieldset>
+          <legend>その他</legend>
+          <label><input type="checkbox" id="f-beginner"> 初心者コース30%以上</label>
+          <label><input type="checkbox" data-f="rental"> レンタルあり</label>
+          <label><input type="checkbox" data-f="onsen"> 温泉あり</label>
+        </fieldset>
+
+        <button type="button" id="btn-reset" class="link-btn">条件をすべて外す</button>
+      </details>
+    </aside>
+
+    <section class="results" aria-label="検索結果">
+      <div class="results-head">
+        <p id="result-count" class="count"></p>
+        <label class="inline">並べ替え
+          <select id="sort">
+            <option value="distance">近い順</option>
+            <option value="price">大人1日券が安い順</option>
+            <option value="beginner">初心者コースが多い順</option>
+          </select>
+        </label>
+      </div>
+      <p class="note">「未確認」は公式サイトで確認できなかった項目です。条件で絞り込むと、未確認のスキー場は表示されません。</p>
+
+      <div class="table-scroll">
+        <table id="tbl">
+          <thead>
+            <tr>
+              <th>スキー場</th>
+              <th>車の目安</th>
+              <th>電車・送迎</th>
+              <th class="num">大人1日券</th>
+              <th class="num">子ども1日券</th>
+              <th>子ども向け施設</th>
+              <th class="num">初心者コース</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <section class="notice" aria-label="注意事項">
+    <h2>ご利用にあたって</h2>
+    <ul>
+      <li>料金・営業期間・施設の有無は変わることがあります。お出かけ前に必ず各スキー場の公式サイトでご確認ください。</li>
+      <li>車の目安時間は、出発地とスキー場の直線距離から計算した参考値です（直線距離 × 1.3 ÷ 時速80km）。道路状況・渋滞・雪道は反映していません。</li>
+      <li>各項目の出典（公式サイトのページ）と確認日は、それぞれの「詳細」に記載しています。</li>
+      <li>天候・積雪による営業休止や予定変更があります。営業状況は各スキー場の公式サイトでご確認ください。</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap note">
+    <p class="footer-links"><a href="about.html">このサイトについて（データの集め方・注意事項）</a></p>
+    <p>掲載データの確認日: <span id="checked"></span>　掲載数: <span id="total"></span>か所</p>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="data-niigata.js"></script>
+<script src="data-nagano.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
