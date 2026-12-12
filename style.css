@@ -92,6 +92,23 @@ tr.detail td { background: var(--pale); padding: 14px 16px; }
 .doc ul { padding-left: 20px; }
 .footer-links a { margin-right: 16px; }
 
+/* スキー場ごとのページ・県別一覧 */
+.site-name { margin: 0; font-size: 20px; font-weight: 700; }
+.breadcrumb { margin: 0 0 8px; }
+.resort h1, .doc h1 { font-size: 24px; color: var(--text); margin: 4px 0 8px; }
+.resort h1 .pref { font-size: 14px; color: var(--sub); font-weight: 400; margin-left: 10px; }
+.lead-text { color: var(--text); }
+.summary { background: var(--pale); border-left: 3px solid var(--main); padding: 8px 12px; }
+.facts { min-width: 0; width: 100%; border: 1px solid var(--line); }
+.facts th { width: 13em; background: var(--pale); color: var(--text); font-weight: 600; font-size: 14px; }
+.facts td { font-size: 14px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.near, .pref-list { padding-left: 20px; }
+.near li, .pref-list li { margin: 4px 0; }
+@media (max-width: 600px) {
+  .facts th { width: 8.5em; }
+}
+
 .notice { border-top: 1px solid var(--line); padding: 16px 0 8px; }
 .notice ul { margin: 0; padding-left: 20px; font-size: 14px; }
 .site-footer { border-top: 1px solid var(--line); padding: 12px 0 24px; margin-top: 16px; }

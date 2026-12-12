@@ -135,6 +135,7 @@
         </dl>
       </div>
       <div class="detail-actions">
+        <a href="s/${esc(r.id)}.html">このスキー場のページを見る</a>
         <a href="${esc(r.url)}" target="_blank" rel="noopener">公式サイトを開く</a>
         <a href="${maps}" target="_blank" rel="noopener">Google マップで経路を見る</a>
       </div>
@@ -166,7 +167,7 @@
       const open = openIds.has(r.id);
       return `
       <tr class="row">
-        <td><span class="name">${esc(r.name)}</span><span class="pref">${esc(r.pref)}</span></td>
+        <td><a class="name" href="s/${esc(r.id)}.html">${esc(r.name)}</a><span class="pref">${esc(r.pref)}</span></td>
         <td>${fmtTime(mins)}</td>
         <td>${r.freeShuttle === true ? "駅から無料送迎あり" : r.freeShuttle === false ? "無料送迎なし" : '<span class="unknown">送迎は未確認</span>'}${r.nearShinkansen ? "<br>新幹線駅から近い" : ""}</td>
         <td class="num">${yen(r.priceAdult)}</td>
